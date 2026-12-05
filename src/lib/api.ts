@@ -53,7 +53,37 @@ export type EntitlementDecision = {
   requiresCode: boolean;
   needsSubscription: boolean;
 };
-export type AssessmentResult = Record<string, unknown>;
+export type CareerMatch = {
+  title: string;
+  icon: string;
+  description: string;
+  localContext: string;
+  salaryRange: string;
+  growth: "High" | "Growing" | "Steady";
+};
+export type SubjectPath = {
+  recommendedStream: "Sciences" | "Arts" | "Commercials" | "Mixed";
+  rationale: string;
+  sciences: string[];
+  arts: string[];
+  commercials: string[];
+};
+export type UniversityRecommendation = {
+  name: string;
+  location: string;
+  type: "Federal" | "State" | "Private";
+  reason: string;
+  programmes: string[];
+  jambCutoff: string;
+};
+export type AssessmentResult = {
+  summary: string;
+  careerMatches: CareerMatch[];
+  subjectPath: SubjectPath;
+  universities: UniversityRecommendation[];
+  actionPlan: string[];
+  encouragement: string;
+};
 export type SyncedJourney = { id: string; status: string; result?: { data: AssessmentResult } | null };
 export type SyncResult = { status: string; journey: SyncedJourney; result?: { data: AssessmentResult } | AssessmentResult | null };
 export class ApiError extends Error {
