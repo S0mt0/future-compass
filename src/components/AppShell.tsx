@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { FaRegUser } from "react-icons/fa6";
 import type { Step } from "./types";
 import type { AuthAccount } from "../lib/api";
 
@@ -50,7 +51,7 @@ export function AppShell({ children, step, onReset, account, onLogout }: Props) 
             a guide for your next chapter
           </span>
         </button>
-        {account && <details className="relative z-10"><summary className="min-h-11 cursor-pointer list-none rounded-full border border-forest bg-white px-4 py-2 text-xs font-bold text-forest shadow-[0_5px_16px_rgba(23,63,56,.14)]">Account</summary><div className="absolute right-0 top-[calc(100%+8px)] z-20 w-[230px] rounded-[14px] border border-line bg-paper p-3 shadow-[0_12px_30px_rgba(23,63,56,.16)]"><p className="break-all text-xs text-muted">{account.email}</p><button type="button" className="mt-3 min-h-11 text-sm font-bold text-forest underline" onClick={onLogout}>Log out</button></div></details>}
+        {account && <details className="relative z-10 ml-5 mr-auto min-[720px]:ml-7"><summary aria-label="Open account menu" className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full border border-line bg-white text-[18px] text-forest shadow-[0_5px_16px_rgba(23,63,56,.1)] transition hover:border-forest hover:bg-[#f0f5d7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"><FaRegUser aria-hidden="true" /></summary><div className="absolute left-0 top-[calc(100%+8px)] z-20 w-[230px] rounded-[14px] border border-line bg-paper p-3 shadow-[0_12px_30px_rgba(23,63,56,.16)]"><p className="break-all text-xs text-muted">{account.email}</p><button type="button" className="mt-3 min-h-11 text-sm font-bold text-forest underline" onClick={onLogout}>Log out</button></div></details>}
       </header>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
